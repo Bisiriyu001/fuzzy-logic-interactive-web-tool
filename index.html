@@ -1,0 +1,246 @@
+
+<!--
+    Fuzzy Logic Interactive Main Page
+    Accessible educational tool for fuzzy logic concepts
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+    <title>Fuzzy Logic Interactive</title>
+    <!-- External CSS for all styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <!-- Pop-up message box -->
+    <div id="message-box"></div>
+
+
+    <!-- Mission overlay (welcome pop-up) -->
+    <div id="mission-overlay">
+        <div class="mission-box">
+            <div id="detective-lex"></div>
+            <div class="mission-text">
+                <h3>Your Mission, Should You Choose to Accept It...</h3>
+                <p>Hi! I'm <strong>Detective Lex</strong>! Ever wondered how your phone's autocorrect works, or how Google understands your typos? It's not magic, it's <strong>Fuzzy Logic</strong>!</p>
+                <p>Your mission is to uncover these secrets by playing with the tools and taking the quizzes on this page. Let's become Word Detectives!</p>
+                <button id="close-mission-button" type="button" aria-label="Start the mission">Let's Go!</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container">
+    <!-- Header and navigation -->
+        <header>
+            <h1 class="interactive-title">🌟 Fuzzy Logic Interactive 🌟</h1>
+            <nav>
+                <a href="#" id="home-link" aria-label="Go to Home Page">Home</a>
+                <a href="#" id="modules-link" aria-label="Go to Learning Modules">Modules</a>
+                <a href="glossary.html" aria-label="Go to Glossary">Glossary</a>
+                <a href="#" id="about-link" aria-label="Go to About Section">About</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Home content: Step 1 demo and pre-quiz -->
+            <div id="home-content">
+                <!-- Step 1: Warm-up demo -->
+                <div id="step1-demo" class="section-box" role="region" aria-labelledby="step1-heading">
+                    <h3 id="step1-heading">Step 1: The Warm-Up! See How a Computer Thinks.</h3>
+                    <p>Let's start simple. Type one misspelled word below to see how the computer finds the best match and explains its thinking. Try typing 'aple' or 'helo'.</p>
+                    <input type="text" id="warmup-input" placeholder="Type a typo like 'aple' here..." aria-label="Single word input for warm-up demo">
+                    <div id="warmup-results" class="hidden-section results-box" aria-live="polite">
+                        <div class="detective-note">
+                            <p><strong>🕵️‍♂️ Detective's Note:</strong> This is how autocorrect guesses what you mean! It uses Fuzzy Logic to find the 'closest' match to your typo.</p>
+                        </div>
+                        <p><strong>Best Match:</strong> <span id="best-match"></span></p>
+                        <p><strong>Similarity Score:</strong> <span id="similarity-score"></span></p>
+                        <p><strong>How it figured it out (The Edits):</strong> <span id="explanation"></span></p>
+                        <p class="explanation-link-container"><a href="#" class="explanation-link" aria-label="Learn how the computer calculated this">🔍 <em>How is the similarity result calculated?</em></a></p>
+                        <button id="unlock-step2-button" class="anim-pulse" aria-label="Proceed to Step 2">Great! Ready for the next step?</button>
+                    </div>
+                </div>
+                <!-- Pre-quiz section -->
+                <div id="pre-quiz-section" class="section-box" role="region" aria-labelledby="pre-quiz-heading">
+                    <h3 id="pre-quiz-heading"><span class="quiz-title-rocket">🚀</span> Quick Quiz!</h3>
+                    <p>Let's see what you've learned so far before we move to the next step.</p>
+                    <button id="start-pre-quiz-button" class="start-quiz-button anim-pulse" aria-label="Start Pre-Quiz">Start Pre-Quiz</button>
+                </div>
+            </div>
+            <!-- Step 2: Main tool (word comparison) -->
+    <div id="main-tool-section" class="hidden-section section-box step2-box" role="region" aria-labelledby="step2-heading">
+        <h2 id="step2-heading">Step 2: The Main Event! Now, You Try It.</h2>
+        <div class="detective-note">
+            <p><strong>🕵️‍♂️ You're using it!</strong> When you compare two different words, you're doing exactly what a search engine does to find relevant results, even if you have a typo.</p>
+        </div>
+        <p>You've seen how the computer thinks. Now, you can compare any two words you want to see their similarity score.</p>
+        <div class="input-group">
+            <label for="word1-input">Your Original Word:</label>
+            <input type="text" id="word1-input" placeholder="e.g., 'apple'">
+            <label for="word2-input" style="margin-top: 10px;">Your Target Word:</label>
+            <input type="text" id="word2-input" placeholder="e.g., 'aple'">
+            <div class="button-group">
+                <button id="compare-button" class="anim-pulse" aria-label="Compare the two words">Compare Words!</button>
+                <button id="reset-button" aria-label="Reset the input fields">Reset</button>
+            </div>
+        </div>
+        <div id="step2-results-box" class="section-box hidden-section" style="margin-top: 20px; background-color: #e6ffe6;" aria-live="polite">
+            <h3>Similarity Result</h3>
+        <div id="results-display" role="status" aria-live="polite">-- %</div>
+            <!-- Fuzzy Membership Visualization Bar -->
+        <div id="fuzzy-bar-container" role="progressbar" aria-label="Similarity percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="fuzzy-bar"></div>
+            </div>
+            <div id="nudge-prompt" class="hidden-section" style="margin-top: 15px; padding: 10px; background-color: #fffae0; border-radius: 5px; text-align: center;">
+                <p style="margin:0; font-style:italic;">Try pairs like "aple" vs "apple", "recieve" vs "receive", or "colour" vs "color".</p>
+            </div>
+            <p id="similarity-explanation" style="font-size: 16px; margin-top: 10px;"></p>
+            <a href="#" id="show-edits-link" style="display: none; font-size: 14px; color: #0056b3;">See the edits</a>
+            <div id="edits-explanation" class="hidden-section" style="margin-top: 10px; padding: 10px; background-color: #fffae0; border-radius: 5px;"></div>
+            <p class="explanation-link-container"><a href="#" class="explanation-link" aria-label="Learn how the computer calculated this">🔍 <em>How is the similarity result calculated?</em></a></p>
+        </div>
+        <div id="comparison-history" class="section-box hidden-section" style="margin-top: 20px; background-color: #f0f0f0;">
+            <h4 style="margin-top: 0; text-align: center;">Your Comparison History</h4>
+            <div id="comparison-history-log"></div>
+        </div>
+        <button id="continue-to-post-quiz-button" class="anim-pulse" aria-label="Proceed to the Post-Quiz">I'm done learning, on to the Post-Quiz!</button>
+    </div>
+            <!-- Learning modules section -->
+    <div id="modules-section" class="hidden-section section-box" role="region" aria-labelledby="modules-heading">
+        <h3 id="modules-heading">Learning Modules</h3>
+        <p>Explore different principles of Fuzzy Logic step-by-step.</p>
+        <ul style="list-style-type: none; padding: 0;">
+            <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="1" aria-label="Open Module 1: What is Fuzzy Logic?">1. What is Fuzzy Logic?</a></li>
+            <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="2" aria-label="Open Module 2: Fuzzy Sets and Membership">2. Fuzzy Sets & Membership</a></li>
+            <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="3" aria-label="Open Module 3: The Fuzzy Thinking Process">3. The Fuzzy Thinking Process</a></li>
+            <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="4" aria-label="Open Module 4: How Computers Compare Words">4. How Computers Compare Words (Like in Step 1)</a></li>
+            <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="5" aria-label="Open Module 5: What is a Similarity Score?">5. What is a 'Similarity Score'? (Like in Step 2)</a></li>
+            <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="6" aria-label="Open Module 6: Why This Matters">6. Why This "Fuzzy" Thinking Matters</a></li>
+        </ul>
+        <div id="module-content-area" class="section-box module-content" aria-live="polite"></div>
+    </div>
+            <!-- About section -->
+    <div id="about-section" class="hidden-section section-box" role="region" aria-labelledby="about-heading">
+        <h3 id="about-heading">About This Tool</h3>
+        <p>This interactive tool was developed to make complex AI concepts easy to grasp for people with no technical background.</p>
+    </div>
+            <!-- Quiz section -->
+    <div id="quiz-section" class="hidden-section section-box" role="region" aria-labelledby="quiz-title">
+        <h3 id="quiz-title">Quiz Time!</h3>
+        <div id="quiz-container">
+            <p id="question-text" style="font-weight: bold;"></p>
+            <div id="answer-options" role="listbox"></div>
+            <p id="quiz-feedback" class="quiz-feedback" aria-live="assertive"></p>
+            <button id="next-question-button" class="anim-pulse" aria-label="Go to the Next Question">Next Question</button>
+        </div>
+        <div id="quiz-results-comparison" class="hidden-section">
+            <h4>Your Results!</h4>
+            <p id="pre-score-display"></p>
+            <p id="post-score-display"></p>
+            <p id="learning-gain-display" style="font-weight: bold; margin-top: 10px;"></p>
+            <button id="retake-quiz-button" class="anim-pulse" aria-label="Retake the Post-Quiz">Retake Quiz</button>
+            <button id="show-mission-complete-button" class="anim-pulse" aria-label="Finish Mission">Finish Mission</button>
+        </div>
+    </div>
+            <!-- Mission complete section & sentiment analyzer -->
+    <div id="mission-complete-section" class="hidden-section section-box mission-complete" role="region" aria-labelledby="mission-complete-heading">
+        <h2 id="mission-complete-heading">🎉 Mission Complete! 🎉</h2>
+        <p>Congratulations, Word Detective! You've successfully explored the world of Fuzzy Logic.</p>
+        <p>You now know the secret behind how computers can understand human language, even with its "fuzzy" imperfections.</p>
+        <div id="sentiment-analyzer" class="section-box" style="background-color: #e0f7fa; text-align: left;">
+            <div class="vibe-header">
+                <span class="vibe-icon">🔮</span>
+                <h3>Bonus Mission: The "Vibe Check" Analyzer</h3>
+            </div>
+            <p class="vibe-desc">Type a short sentence to see how a computer can guess its sentiment (positive, negative, or neutral).</p>
+            <textarea id="sentiment-input" rows="3" class="vibe-textarea" placeholder="e.g., 'The movie was great but the ending was bad.'"></textarea>
+            <button id="analyze-sentiment-button" class="vibe-btn anim-pulse">Analyze Vibe!</button>
+            <div id="sentiment-results" class="hidden-section vibe-results">
+                <h4 class="vibe-result-title">Analysis Result:</h4>
+                <p id="highlighted-sentence" class="vibe-highlight"></p>
+                <div id="sentiment-scoreboard" class="vibe-scoreboard"></div>
+                <p id="final-vibe-emoji" class="vibe-emoji"></p>
+            </div>
+        </div>
+        <button id="proceed-to-feedback-button" class="anim-pulse" aria-label="Proceed to the Feedback form">Continue to Feedback</button>
+    </div>
+            <!-- Feedback section -->
+    <div id="feedback-section" class="hidden-section">
+        <div class="section-box" id="privacy-panel" role="region" aria-labelledby="privacy-heading">
+            <h3 id="privacy-heading">Evaluation & Privacy</h3>
+            <p>This tool calculates results entirely in your browser. If you choose, we will collect <strong>anonymous</strong> quiz scores and basic usage metrics (no input words are stored) to improve the tool.</p>
+            <label>
+                <input type="checkbox" id="consent-agree"> I agree to take part in this anonymous evaluation.
+            </label><br>
+            <label>
+                <input type="checkbox" id="consent-analytics" checked> Include anonymous analytics (you can untick to opt out).
+            </label>
+            <p style="font-size:0.9em;color:#555;margin-top:8px;">Do not include names, emails, or any personal information in free-text feedback.</p>
+        </div>
+        <div class="section-box feedback-box-styled" role="region" aria-labelledby="feedback-heading">
+            <h3 id="feedback-heading">Give Us Your Feedback!</h3>
+            <p>Help us improve this learning tool. Your thoughts are valuable!</p>
+            <div id="sus-questionnaire" class="section-box" style="background-color: #fff;">
+                <h4>How did you find the tool?</h4>
+                <p style="font-size: 14px;">Please rate the following statements (1 = Strongly Disagree, 5 = Strongly Agree):</p>
+            </div>
+            <div class="feedback-group">
+                <label for="feedback-rating">How helpful was this tool? (1-5 stars)</label>
+                <input type="number" id="feedback-rating" min="1" max="5" placeholder="e.g., 4">
+            </div>
+            <div class="feedback-group">
+                <label for="feedback-text">Any comments or suggestions? <span style="color:#dc3545;font-weight:bold;">(Max 10 words)</span></label>
+                <textarea id="feedback-text" rows="4" placeholder="Max 10 words. e.g., 'Very clear and easy to use!'" class="feedback-textarea"></textarea>
+            </div>
+            <div class="feedback-group">
+                <label for="reflection-text">In one sentence, what do you now understand about fuzzy matching?</label>
+                <textarea id="reflection-text" rows="2" placeholder="Your thoughts here..."></textarea>
+            </div>
+            <button id="submit-feedback-button" type="button" class="anim-pulse" aria-label="Submit your feedback">Submit Feedback</button>
+                        <fieldset id="transparency-rubric" class="section-box" aria-labelledby="rubric-heading">
+                            <legend id="rubric-heading">Transparency Check (0–3)</legend>
+                            <p>How clearly do you understand how the system produced the similarity score?</p>
+                            <div role="radiogroup" aria-label="Transparency rubric">
+                                <label><input type="radio" name="rubric" value="3"> 3 – Clear (edit steps + percentage)</label><br>
+                                <label><input type="radio" name="rubric" value="2"> 2 – Partial (one of the two)</label><br>
+                                <label><input type="radio" name="rubric" value="1"> 1 – Minimal</label><br>
+                                <label><input type="radio" name="rubric" value="0"> 0 – Unclear</label>
+                            </div>
+                        </fieldset>
+        </div>
+    </div>
+</main>
+        <footer>
+            <!-- Footer: Fuzzy Logic Interactive -->
+        </footer>
+    </div>
+
+    <!-- Explanation modal: similarity calculation -->
+    <div id="explanation-modal" class="modal-overlay hidden-section" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button id="close-modal-button" class="close-button" aria-label="Close explanation pop-up">&times;</button>
+            <h3 id="modal-title">Detective Lex's Secret Method 🤫</h3>
+            <div class="explanation-section">
+                <h4>1. Counting the "Mistakes" (Levenshtein Distance)</h4>
+                <p>I use a special method called <strong>Levenshtein Distance</strong>, which is just a fancy name for counting the smallest number of "mistakes" (or edits) needed to turn one word into the other. We count every insertion, deletion, or substitution as one mistake. Fewer mistakes mean the words are more alike!</p>
+            </div>
+            <div class="explanation-section">
+                <h4>2. Calculating the Similarity Score</h4>
+                <p>To turn the number of mistakes into a percentage, I use a simple formula:</p>
+                <p class="formula">Similarity % = (1 - (Number of Mistakes / Length of Longest Word)) * 100</p>
+                <div id="modal-example">
+                    <!-- Example will be dynamically inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main script (must be last before closing body tag) -->
+    <script type="module" src="script.js" defer></script>
+</body>
+</html>

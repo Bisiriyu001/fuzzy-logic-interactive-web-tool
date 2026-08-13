@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+        <title>Glossary - Fuzzy Logic Interactive</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    <div class="container">
+        <header>
+            <h1 class="interactive-title">🌟 Fuzzy Logic Interactive 🌟</h1>
+            <nav>
+                <a href="index.html" aria-label="Go to Home Page">Home</a>
+                <a href="#" aria-label="Go to Learning Modules">Modules</a>
+                <a href="glossary.html" aria-label="Go to Glossary">Glossary</a>
+            </nav>
+        </header>
+        <main>
+            <!-- Learning modules section -->
+            <div id="modules-section" class="hidden-section section-box" role="region" aria-labelledby="modules-heading">
+                <h3 id="modules-heading">Learning Modules</h3>
+                <p>Explore different principles of Fuzzy Logic step-by-step.</p>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="1" aria-label="Open Module 1: What is Fuzzy Logic?">1. What is Fuzzy Logic?</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="2" aria-label="Open Module 2: Fuzzy Sets and Membership">2. Fuzzy Sets & Membership</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="3" aria-label="Open Module 3: The Fuzzy Thinking Process">3. The Fuzzy Thinking Process</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="4" aria-label="Open Module 4: How Computers Compare Words">4. How Computers Compare Words (Like in Step 1)</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" class="module-link" data-module="5" aria-label="Open Module 5: What is a Similarity Score?">5. What is a 'Similarity Score'? (Like in Step 2)</a></li>
+                </ul>
+                <div id="module-content-area"></div>
+            </div>
+            <div class="section-box" role="region" aria-labelledby="glossary-heading">
+                <h3 id="glossary-heading">Glossary: Key Terms Explained</h3>
+                <div class="detective-note" style="margin-bottom:18px;">
+                    <p><strong>🕵️‍♂️ Detective's Note:</strong> These terms help you understand how fuzzy logic and word matching work in this tool!</p>
+                </div>
+                <div class="results-box">
+                    <dl>
+                        <div class="glossary-term">
+                            <dt>Fuzzy Logic</dt>
+                            <dd>A way for computers to think about "in-between" ideas, like "a little bit warm" instead of just "hot" or "cold".</dd>
+                        </div>
+                        <div class="glossary-term">
+                            <dt>Levenshtein Distance</dt>
+                            <dd>A method to count the number of "mistakes" (edits) between two words. Fewer mistakes mean the words are more similar.</dd>
+                        </div>
+                        <div class="glossary-term">
+                            <dt>Fuzzy Set</dt>
+                            <dd>A group where things can belong partially. For example, a tall person can be 80% in the "tall" group.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </main>
+        <footer class="glossary-footer">
+          
+        </footer>
+    </div>
+    <script>
+    // Simple navigation logic for glossary page
+    document.addEventListener('DOMContentLoaded', function() {
+        const modulesLink = document.querySelector('nav a[aria-label="Go to Learning Modules"]');
+        const homeLink = document.querySelector('nav a[aria-label="Go to Home Page"]');
+        const modulesSection = document.getElementById('modules-section');
+        const glossaryMain = document.querySelector('.section-box[role="region"]');
+        const moduleLinks = document.querySelectorAll('.module-link');
+        const moduleContentArea = document.getElementById('module-content-area');
+
+        if (modulesLink) {
+            modulesLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                modulesSection.classList.remove('hidden-section');
+                glossaryMain.classList.add('hidden-section');
+            });
+        }
+        if (homeLink) {
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                modulesSection.classList.add('hidden-section');
+                glossaryMain.classList.remove('hidden-section');
+            });
+        }
+        // Module content logic
+        const moduleData = {
+            1: { title: "What is Fuzzy Logic?", content: "Think of a light switch: it's either ON or OFF. That's normal logic. Now, think of a dimmer switch: it can be a little bit bright, medium bright, or super bright. That's Fuzzy Logic! It allows computers to work with in-between values." },
+            2: { title: "Fuzzy Sets & Membership", content: "In regular math, you're either in a group or not. A fuzzy set lets something belong partially. For example, a person might be 80% 'tall' and 20% 'not tall'. This is the degree of membership." },
+            3: { title: "The Fuzzy Thinking Process", content: "A fuzzy logic system thinks in three simple steps. Imagine telling a robot to water a plant: 1. Fuzzification (Translate to Fuzzy Ideas): The robot's sensor reads the soil moisture as '12% dry' and translates it to a fuzzy idea, like 'partly dry.' 2. Inference Engine (Use Rules): The robot's 'brain' uses a rule like 'IF the soil is dry, THEN water a little.' 3. Defuzzification (Translate to Action): The robot translates its fuzzy decision ('water a little') back into a clear action, like 'turn on the water for 2 seconds.'" },
+            4: { title: "How Computers Compare Words (Like in Step 1)", content: "When you typed a word in the warm-up, the computer compared it to a dictionary to find the 'closest' match. It does this by counting the number of small 'edits' (like adding, removing, or changing a letter) needed to turn one word into the other. This is the secret behind autocorrect!" },
+            5: { title: "What is a 'Similarity Score'? (Like in Step 2)", content: "The percentage score you see is a measure of how similar two words are. A score of 100% means they are a perfect match. A lower score means more 'edits' were needed to make them match. This score helps the computer decide if your typo is close enough to a real word." }
+        };
+        moduleLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const moduleNum = this.dataset.module;
+                const data = moduleData[moduleNum];
+                if (data && moduleContentArea) {
+                    moduleContentArea.innerHTML = `<h4>${data.title}</h4><p>${data.content}</p>`;
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
