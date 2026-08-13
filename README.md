@@ -1,4 +1,4 @@
-# FUZZY LOGIC INTERACTIVE
+# FUZZY LOGIC INTERACTIVE: A WEB-BASED LEARNING TOOL
 Leveraging Interactive, Explanation-Driven Web Design to Improve Comprehension of Fuzzy Logic and Approximate String Matching for Non-Technical Learners.
 
 ![image](images/brain.png)
