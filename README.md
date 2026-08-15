@@ -3,7 +3,7 @@ Leveraging Interactive, Explanation-Driven Web Design to Improve Comprehension o
 
 ![image](images/brain.png)
 
-**Disclaimer ⚠️:** This repository is a standalone educational demo built to accompany an academic dissertation. It does not collect names, emails, or any personally identifying information. Interaction data (quiz scores, comparison counts, time-on-task) is logged anonymously through Firebase for the sole purpose of evaluating the tool's effectiveness, and is not shared, sold, or used for any other purpose.
+**Disclaimer ⚠️:** This repository is a standalone educational demo. It does not collect names, emails, or any personally identifying information. Interaction data (quiz scores, comparison counts, time-on-task) is logged anonymously through Firebase for the sole purpose of evaluating the tool's effectiveness, and is not shared, sold, or used for any other purpose.
 
 ## INTRODUCTION
 
@@ -92,7 +92,7 @@ A score of 100% means a perfect match; anything lower is colour-coded (high / me
 
 * **Expand the module set** to cover fuzzy logic applications beyond string matching such as  fuzzy control systems, fuzzy classification for learners who want to go further after the core demo.
 * **Add a difficulty ramp to the quiz**, so returning learners aren't shown the same fixed question set every time.
-* **Surface aggregate (anonymized) learning-gain trends** back to educators, so the tool's effectiveness data isn't only used for the dissertation but can inform future teaching material.
+* **Surface aggregate (anonymized) learning-gain trends** back to educators, so that the tool's effectiveness data can inform future teaching material.
 * **Extend accessibility testing** with real screen-reader users, beyond ARIA compliance checks, to catch friction points that automated checks miss.
 * **Localize the content**, since the plain-language explanation approach should translate well to other languages and could broaden who the tool is useful to.
 
